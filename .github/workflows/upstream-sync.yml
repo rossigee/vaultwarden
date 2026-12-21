@@ -202,7 +202,7 @@ jobs:
         run: |
           set -euo pipefail
           title="Upstream sync to ${TAG} needs manual resolution"
-          existing="$(gh issue list --state open --search "in:title \"${title}\"" --json number --jq '.[0].number')"
+          existing="$(gh issue list --repo "${GITHUB_REPOSITORY}" --state open --search "in:title \"${title}\"" --json number --jq '.[0].number')"
           body="Rebasing the metrics patches onto upstream ${TAG} hit conflicts.
 
           Branch with conflict markers: metrics/${TAG}-conflict
@@ -213,9 +213,9 @@ jobs:
 
           Resolve on the conflict branch, then push metrics/${TAG} and tag ${TAG}-metrics.N."
           if [ -n "${existing}" ]; then
-            gh issue comment "${existing}" --body "${body}"
+            gh issue comment "${existing}" --repo "${GITHUB_REPOSITORY}" --body "${body}"
           else
-            gh issue create --title "${title}" --body "${body}"
+            gh issue create --repo "${GITHUB_REPOSITORY}" --title "${title}" --body "${body}"
           fi
 
   # No secrets, no token. Runs cargo against the rebased code, which may execute
