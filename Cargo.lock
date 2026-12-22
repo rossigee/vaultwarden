@@ -1684,6 +1684,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "diesel_logger"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8074833fffb675cf22a6ee669124f65f02971e48dd520bb80c7473ff70aeaf95"
+dependencies = [
+ "diesel",
+ "log",
+]
+
+[[package]]
 name = "diesel_migrations"
 version = "2.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4157,6 +4167,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "prometheus"
+version = "0.13.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3d33c28a30771f7f96db69893f78b857f7450d7e0237e9c8fc6427a81bae7ed1"
+dependencies = [
+ "cfg-if",
+ "fnv",
+ "lazy_static",
+ "memchr",
+ "parking_lot 0.12.5",
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "psl-types"
 version = "2.0.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6082,6 +6106,7 @@ dependencies = [
  "derive_more",
  "diesel",
  "diesel-derive-newtype",
+ "diesel_logger",
  "diesel_migrations",
  "dotenvy",
  "email_address",
@@ -6102,13 +6127,19 @@ dependencies = [
  "moka",
  "num-derive",
  "num-traits",
+ "once_cell",
  "opendal",
  "opendal-http-transport-reqwest",
  "openidconnect",
  "pastey",
  "percent-encoding",
  "pico-args",
+<<<<<<< HEAD
  "rand 0.10.5",
+=======
+ "prometheus",
+ "rand 0.10.4",
+>>>>>>> 2b0ff353 (feat: add comprehensive Prometheus metrics support)
  "regex",
  "reqsign-aws-v4",
  "reqsign-core",
