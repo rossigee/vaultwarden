@@ -1,14 +1,20 @@
 name: Upstream sync
 
-# Polls upstream dani-garcia/vaultwarden for new stable release tags, rebases the
-# fork's metrics patches onto the newest one, verifies the result and pushes a
-# `<tag>-metrics.N` tag. The existing release.yml builds and pushes the GHCR image
-# from that tag. On a rebase conflict, a `metrics/<tag>-conflict` branch and an
-# issue are created and nothing is tagged.
+# Rebases the fork's metrics patches onto an upstream dani-garcia/vaultwarden
+# stable release tag, verifies the result and pushes a `<tag>-metrics.N` tag. The
+# existing release.yml builds and pushes the GHCR image from that tag. On a rebase
+# conflict, a `metrics/<tag>-conflict` branch and an issue are created and nothing
+# is tagged.
+#
+# Runs when a `upstream-release` repository_dispatch event is sent, or by hand
+# (workflow_dispatch). GitHub has no event for a new tag in another repository, and
+# this fork cannot receive one from upstream, so a schedule would be polling. The
+# maintainer's systems send the dispatch when the upstream release announcement
+# arrives. The event's `tag` is validated against upstream before use.
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"
+  repository_dispatch:
+    types: [upstream-release]
   workflow_dispatch:
     inputs:
       tag:
@@ -64,7 +70,7 @@ jobs:
       - name: Detect target tag
         id: detect
         env:
-          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_TAG: ${{ inputs.tag || github.event.client_payload.tag }}
           INPUT_FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
